@@ -1,4 +1,4 @@
-# 🐳 Docker + QWIK Boilerplate + Nginx + NodeJS 18.16 / ExpressJS + PostgreSQL 15 🐳
+# 🐳 Docker + Qwik Boilerplate + Nginx + Node.js 26 / Express.js + PostgreSQL 19 🐳
 
 ![repo_logo](https://github.com/Inushin/dockerQwikNginxNodePostgreSQL/assets/57062736/5d640852-8b5d-46d2-bc84-006a6e5718c3)
 
@@ -15,7 +15,7 @@ It is composed by 4 containers:
 - `qwikapp`, the one that runs the builded QWIK APP in a container with Node and Express as server.
 - `nodebackend`, a container with node runing and the ORM Sequelize conected to the "postgres" container.
 - `middlenginx` that handles the request with a proxy configuration, linking front and back.
-- `postgres` storing the PostgreSQL 15 databases.
+- `postgres` storing the PostgreSQL 19 databases.
 
 ## Installation ⌨
 

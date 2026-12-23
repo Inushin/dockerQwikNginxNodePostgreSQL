@@ -17,10 +17,10 @@ services:
       - db
   db:
     container_name: postgres
-    image: postgres:15
+    image: postgres:19-alpine
     volumes:
       - ./db:/docker-entrypoint-initdb.d/
-      - ./pgdata:/var/lib/postgres/data
+      - ./pgdata:/var/lib/postgresql
     #ports:
     #  - "5432:5432"
     environment:
@@ -32,7 +32,7 @@ services:
       - APP_DB_NAME=docker
   nginx:
     container_name: middlenginx
-    image: nginx:stable-alpine
+    image: nginx:1.30.9-alpine
     expose:
       - "80"
     ports:

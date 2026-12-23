@@ -1,4 +1,4 @@
-FROM node:18.16.0-alpine3.17
+FROM node:26.15.1-alpine3.25
 
 # Create app directory
 RUN mkdir -p /home/node/app/node_modules && chown -R node:node /home/node/app
