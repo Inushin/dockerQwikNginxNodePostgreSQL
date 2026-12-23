@@ -7,6 +7,7 @@ ALTER USER $POSTGRES_USER WITH PASSWORD '$POSTGRES_PASSWORD';
  CREATE DATABASE $APP_DB_NAME;
  GRANT ALL PRIVILEGES ON DATABASE $APP_DB_NAME TO $APP_DB_USER;
  \connect $APP_DB_NAME $APP_DB_USER
+ GRANT ALL ON SCHEMA public TO $APP_DB_USER;
   BEGIN;
    CREATE TABLE IF NOT EXISTS event (
 	  id CHAR(26) NOT NULL CHECK (CHAR_LENGTH(id) = 26) PRIMARY KEY,
@@ -20,7 +21,7 @@ ALTER USER $POSTGRES_USER WITH PASSWORD '$POSTGRES_PASSWORD';
 EOSQL
 
 
-cat << EOF >> /var/lib/postgresql/data/pg_hba.conf
+cat << EOF >> "$PGDATA/pg_hba.conf"
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
 host    all             pass_user       0.0.0.0/0            password
 host    all             md5_user        0.0.0.0/0            md5
