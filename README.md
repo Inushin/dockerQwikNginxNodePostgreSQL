@@ -27,6 +27,8 @@ It is composed by 4 containers:
 
 2. Edit the `docker-compose.yml` with your DB information. Notice that the configuration for the Postgres database, has information for another user and DB. In the `01-init.sh` file, that is in `db` dir, there is a configuration for adding the password `postgres` to the postgres user and creating a new DB, called `docker` with a new user with the same name and password. Change if you need to. Apart from this, modifies the `ph_hba.conf` adding `host all all 0.0.0.0/0 md5` so there is no problems with the conection of the database and the users.
 
+   The frontend and backend listen on port `3000` by default. To change either internal port, set `FRONTEND_PORT` and/or `BACKEND_PORT` in a `.env` file next to `docker-compose.yml`. The same values are passed to the applications and used by Nginx's configuration template.
+
 3. Run `docker compose up` to check that everything runs correctly. If there it no errors (apart from the initial one of postgreSQL linked with the initial configuration being settled), all has been done correctly. Stop (`ctrl+C`) and run it again. If you use `docker compose up -d` this will run it in the background.
 
 4. To check that eveything is running correctly in the background, run `docker compose ps -a` and you will see the running containers.
