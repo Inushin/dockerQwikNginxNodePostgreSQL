@@ -4,6 +4,8 @@ services:
     build:
       context: ./QwikApp
       dockerfile: ./Dockerfile
+    environment:
+      - PORT=3000
     #ports:
     #  - "3001:3000"
   backend:
@@ -11,6 +13,11 @@ services:
     build:
       context: ./NodeBackend
       dockerfile: ./Dockerfile
+    environment:
+      - PORT=3000
+      - APP_DB_USER=docker
+      - APP_DB_PASS=docker
+      - APP_DB_NAME=docker
     #ports:
     #  - "3000:3000"
     depends_on:
