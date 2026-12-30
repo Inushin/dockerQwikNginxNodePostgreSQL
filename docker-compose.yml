@@ -4,6 +4,8 @@ services:
     build:
       context: ./QwikApp
       dockerfile: ./Dockerfile
+    environment:
+      - PORT=${FRONTEND_PORT:-3000}
     #ports:
     #  - "3001:3000"
   backend:
@@ -11,6 +13,11 @@ services:
     build:
       context: ./NodeBackend
       dockerfile: ./Dockerfile
+    environment:
+      - PORT=${BACKEND_PORT:-3000}
+      - APP_DB_USER=docker
+      - APP_DB_PASS=docker
+      - APP_DB_NAME=docker
     #ports:
     #  - "3000:3000"
     depends_on:
@@ -37,8 +44,11 @@ services:
       - "80"
     ports:
       - "80:80"
+    environment:
+      - FRONTEND_PORT=${FRONTEND_PORT:-3000}
+      - BACKEND_PORT=${BACKEND_PORT:-3000}
     volumes:
-      - ./nginx.middle.conf:/etc/nginx/conf.d/default.conf:rw
+      - ./nginx.middle.conf:/etc/nginx/templates/default.conf.template:ro
     depends_on:
       - backend
       - frontend
